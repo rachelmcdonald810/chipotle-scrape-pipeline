@@ -62,11 +62,12 @@ out_dir = Path(__file__).resolve().parent / "knowledge" / "raw"
 out_dir.mkdir(parents=True, exist_ok=True)
 
 saved = 0
-for r in results:
+for idx, r in enumerate(results, start=1):
     markdown = r.get("markdown") or ""
     if not markdown:
         continue
-    filename = slugify(r.get("title") or "untitled") + ".md"
+    slug = slugify(r.get("title") or "untitled")
+    filename = f"{idx:02d}-{slug}.md"
     (out_dir / filename).write_text(markdown, encoding="utf-8")
     saved += 1
 
